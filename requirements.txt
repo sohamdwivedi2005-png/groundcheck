@@ -1,0 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+streamlit==1.68.0
+-r requirements-semantic.txt
+torch==2.11.0+cpu; platform_system == "Linux" or platform_system == "Windows"
+torch==2.11.0; platform_system == "Darwin"

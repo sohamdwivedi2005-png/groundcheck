@@ -1,0 +1,4 @@
+Analysts may export audit logs with Security approval.
+Analysts may export audit logs without Security approval.
+Analysts may export audit logs.
+Analysts may export audit logs with manager approval.

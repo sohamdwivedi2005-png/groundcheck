@@ -1,0 +1,3 @@
+Diagnostic bundles are retained for no more than 14 days.
+Diagnostic bundles are retained for 21 days.
+Diagnostic bundles are encrypted at rest.

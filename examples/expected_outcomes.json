@@ -1,0 +1,10 @@
+[
+  {"claim": "Audit logs are retained for 30 days.", "verdict": "SUPPORTED"},
+  {"claim": "Audit logs are retained for 90 days.", "verdict": "CONTRADICTED"},
+  {"claim": "Access reviews happen quarterly.", "verdict": "SUPPORTED"},
+  {"claim": "Access reviews happen monthly.", "verdict": "UNSUPPORTED"},
+  {"claim": "Subscription fees are refundable.", "verdict": "CONTRADICTED"},
+  {"claim": "Support staff may reset passwords after identity verification by video call.", "verdict": "UNSUPPORTED"},
+  {"claim": "Employees may access customer records.", "verdict": "UNSUPPORTED"},
+  {"claim": "The office closes at 5 pm.", "verdict": "UNSUPPORTED"}
+]

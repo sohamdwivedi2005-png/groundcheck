@@ -1,0 +1,20 @@
+[
+  {
+    "claim": "Diagnostic bundles are retained for no more than 14 days.",
+    "verdict": "SUPPORTED",
+    "evidence": "Diagnostic bundles are retained for at most 14 days.",
+    "line": 1
+  },
+  {
+    "claim": "Diagnostic bundles are retained for 21 days.",
+    "verdict": "CONTRADICTED",
+    "evidence": "Diagnostic bundles are retained for at most 14 days.",
+    "line": 1
+  },
+  {
+    "claim": "Diagnostic bundles are encrypted at rest.",
+    "verdict": "UNSUPPORTED",
+    "evidence": null,
+    "line": null
+  }
+]

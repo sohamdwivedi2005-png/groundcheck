@@ -1,0 +1,7 @@
+Audit logs are retained for 30 days.
+Audit logs are retained for 90 days.
+Access reviews happen quarterly, and Access reviews happen monthly.
+Subscription fees are refundable.
+Support staff may reset passwords after identity verification by video call.
+Employees may access customer records.
+The office closes at 5 pm.

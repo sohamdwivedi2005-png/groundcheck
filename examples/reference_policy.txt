@@ -1,0 +1,5 @@
+Access to customer records is limited to employees assigned to the case. Employees may access customer records only when assigned to the case.
+Audit logs are retained for 30 days.
+Access reviews happen quarterly.
+Subscription fees are non-refundable.
+Support staff may reset passwords after identity verification.

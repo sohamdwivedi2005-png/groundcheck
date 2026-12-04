@@ -1,0 +1,50 @@
+[
+  {
+    "id": "makerspace-lending",
+    "reference": "Members may borrow hand tools with an active membership.\nTrial visitors must not borrow hand tools.\nMembers may return borrowed tools at the front desk.",
+    "answer": "Members may borrow hand tools with an active membership.\nMembers may borrow hand tools.\nTrial visitors may borrow hand tools.\nMembers may return borrowed tools at the reception counter.\nMembers may borrow hand tools with an active membership and receive a free battery pack.",
+    "expected": [
+      {"claim": "Members may borrow hand tools with an active membership.", "verdict": "SUPPORTED", "case": "exact"},
+      {"claim": "Members may borrow hand tools.", "verdict": "UNSUPPORTED", "case": "missing eligibility"},
+      {"claim": "Trial visitors may borrow hand tools.", "verdict": "CONTRADICTED", "case": "negation"},
+      {"claim": "Members may return borrowed tools at the reception counter.", "verdict": "SUPPORTED", "case": "synonym"},
+      {"claim": "Members may borrow hand tools with an active membership and receive a free battery pack.", "verdict": "UNSUPPORTED", "case": "unsupported addition"}
+    ]
+  },
+  {
+    "id": "greenhouse-monitoring",
+    "reference": "Humidity readings are retained for exactly 21 days.\nSeed inventory snapshots are kept for 6 months.\nThe greenhouse sends an alert whenever the heating system shuts down.",
+    "answer": "Humidity readings are retained for exactly 90 days.\nHumidity readings are retained for exactly 21 weeks.\nThe greenhouse notifies staff if its heater stops running.\nThe greenhouse issues alerts when the heating system stops working.\nThe cafeteria serves lunch on Sundays.",
+    "expected": [
+      {"claim": "Humidity readings are retained for exactly 90 days.", "verdict": "CONTRADICTED", "case": "numerical contradiction"},
+      {"claim": "Humidity readings are retained for exactly 21 weeks.", "verdict": "CONTRADICTED", "case": "unit mismatch"},
+      {"claim": "The greenhouse notifies staff if its heater stops running.", "verdict": "UNSUPPORTED", "case": "unsupported recipient"},
+      {"claim": "The greenhouse issues alerts when the heating system stops working.", "verdict": "SUPPORTED", "case": "paraphrase"},
+      {"claim": "The cafeteria serves lunch on Sundays.", "verdict": "UNSUPPORTED", "case": "off-topic"}
+    ]
+  },
+  {
+    "id": "ferry-tickets",
+    "reference": "The booking charge is non-refundable.\nThe luggage fee is refundable.\nPassengers may bring bicycles only with a bicycle reservation.\nTicket holders can request a replacement for a missing electronic ticket.",
+    "answer": "The booking charge is non-refundable and the luggage fee is non-refundable.\nPassengers may bring bicycles without a bicycle reservation.\nTicket holders can ask for a new digital ticket if theirs is lost.\nAll passengers automatically receive a paper copy of their ticket.",
+    "expected": [
+      {"claim": "The booking charge is non-refundable.", "verdict": "SUPPORTED", "case": "first claim in compound"},
+      {"claim": "the luggage fee is non-refundable.", "verdict": "CONTRADICTED", "case": "second claim in compound"},
+      {"claim": "Passengers may bring bicycles without a bicycle reservation.", "verdict": "CONTRADICTED", "case": "explicit bypass"},
+      {"claim": "Ticket holders can ask for a new digital ticket if theirs is lost.", "verdict": "SUPPORTED", "case": "paraphrase with eligibility"},
+      {"claim": "All passengers automatically receive a paper copy of their ticket.", "verdict": "UNSUPPORTED", "case": "unsupported expansion"}
+    ]
+  },
+  {
+    "id": "observatory-visits",
+    "reference": "The observatory provides rain ponchos at no charge.\nChildren under eight must have a parent present during the visit.\nGuides may lead rooftop tours.",
+    "answer": "Visitors get free rain ponchos.\nChildren under eight may visit without a parent present.\nGuides must lead rooftop tours.\nVisitors may buy souvenirs at the observatory.\nGuides may lead rooftop tours.",
+    "expected": [
+      {"claim": "Visitors get free rain ponchos.", "verdict": "SUPPORTED", "case": "synonym"},
+      {"claim": "Children under eight may visit without a parent present.", "verdict": "CONTRADICTED", "case": "eligibility contradiction"},
+      {"claim": "Guides must lead rooftop tours.", "verdict": "UNSUPPORTED", "case": "permission strengthened to obligation"},
+      {"claim": "Visitors may buy souvenirs at the observatory.", "verdict": "UNSUPPORTED", "case": "off-topic action"},
+      {"claim": "Guides may lead rooftop tours.", "verdict": "SUPPORTED", "case": "exact"}
+    ]
+  }
+]

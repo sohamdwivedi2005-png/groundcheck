@@ -1,0 +1,1 @@
+Diagnostic bundles are retained for at most 14 days.

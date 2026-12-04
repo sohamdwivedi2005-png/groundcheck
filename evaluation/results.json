@@ -1,0 +1,583 @@
+{
+  "dataset": "evaluation/cases.json",
+  "documents": 4,
+  "python": "3.14.5",
+  "platform": "win32 AMD64",
+  "logical_cpus": 12,
+  "thresholds": {
+    "entailment_threshold": 0.9,
+    "contradiction_threshold": 0.9
+  },
+  "modes": {
+    "lexical": {
+      "accuracy": 0.7,
+      "supported_precision": 1.0,
+      "false_supported": 0,
+      "missing_claims": 0,
+      "extra_claims": 0,
+      "elapsed_seconds": 0.003763899963814765,
+      "ms_per_gold_claim": 0.18819499819073826,
+      "by_class": {
+        "SUPPORTED": {
+          "gold": 7,
+          "predicted": 3,
+          "correct": 3
+        },
+        "UNSUPPORTED": {
+          "gold": 7,
+          "predicted": 13,
+          "correct": 7
+        },
+        "CONTRADICTED": {
+          "gold": 6,
+          "predicted": 4,
+          "correct": 4
+        }
+      },
+      "claims": [
+        {
+          "document": "makerspace-lending",
+          "case": "exact",
+          "claim": "Members may borrow hand tools with an active membership.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "Members may borrow hand tools with an active membership."
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "missing eligibility",
+          "claim": "Members may borrow hand tools.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": "Members may borrow hand tools with an active membership."
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "negation",
+          "claim": "Trial visitors may borrow hand tools.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Trial visitors must not borrow hand tools."
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "synonym",
+          "claim": "Members may return borrowed tools at the reception counter.",
+          "expected": "SUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "unsupported addition",
+          "claim": "Members may borrow hand tools with an active membership and receive a free battery pack.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "numerical contradiction",
+          "claim": "Humidity readings are retained for exactly 90 days.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Humidity readings are retained for exactly 21 days."
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "unit mismatch",
+          "claim": "Humidity readings are retained for exactly 21 weeks.",
+          "expected": "CONTRADICTED",
+          "actual": "UNSUPPORTED",
+          "evidence": "Humidity readings are retained for exactly 21 days."
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "unsupported recipient",
+          "claim": "The greenhouse notifies staff if its heater stops running.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "paraphrase",
+          "claim": "The greenhouse issues alerts when the heating system stops working.",
+          "expected": "SUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "off-topic",
+          "claim": "The cafeteria serves lunch on Sundays.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "first claim in compound",
+          "claim": "The booking charge is non-refundable.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "The booking charge is non-refundable."
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "second claim in compound",
+          "claim": "the luggage fee is non-refundable.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "The luggage fee is refundable."
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "explicit bypass",
+          "claim": "Passengers may bring bicycles without a bicycle reservation.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Passengers may bring bicycles only with a bicycle reservation."
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "paraphrase with eligibility",
+          "claim": "Ticket holders can ask for a new digital ticket if theirs is lost.",
+          "expected": "SUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "unsupported expansion",
+          "claim": "All passengers automatically receive a paper copy of their ticket.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "observatory-visits",
+          "case": "synonym",
+          "claim": "Visitors get free rain ponchos.",
+          "expected": "SUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "observatory-visits",
+          "case": "eligibility contradiction",
+          "claim": "Children under eight may visit without a parent present.",
+          "expected": "CONTRADICTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "observatory-visits",
+          "case": "permission strengthened to obligation",
+          "claim": "Guides must lead rooftop tours.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": "Guides may lead rooftop tours."
+        },
+        {
+          "document": "observatory-visits",
+          "case": "off-topic action",
+          "claim": "Visitors may buy souvenirs at the observatory.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "observatory-visits",
+          "case": "exact",
+          "claim": "Guides may lead rooftop tours.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "Guides may lead rooftop tours."
+        }
+      ]
+    },
+    "semantic": {
+      "accuracy": 0.85,
+      "supported_precision": 0.8571428571428571,
+      "false_supported": 1,
+      "missing_claims": 0,
+      "extra_claims": 0,
+      "elapsed_seconds": 3.287668199976906,
+      "ms_per_gold_claim": 164.3834099988453,
+      "by_class": {
+        "SUPPORTED": {
+          "gold": 7,
+          "predicted": 7,
+          "correct": 6
+        },
+        "UNSUPPORTED": {
+          "gold": 7,
+          "predicted": 6,
+          "correct": 5
+        },
+        "CONTRADICTED": {
+          "gold": 6,
+          "predicted": 7,
+          "correct": 6
+        }
+      },
+      "claims": [
+        {
+          "document": "makerspace-lending",
+          "case": "exact",
+          "claim": "Members may borrow hand tools with an active membership.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "Members may borrow hand tools with an active membership."
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "missing eligibility",
+          "claim": "Members may borrow hand tools.",
+          "expected": "UNSUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "Members may borrow hand tools with an active membership."
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "negation",
+          "claim": "Trial visitors may borrow hand tools.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Trial visitors must not borrow hand tools."
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "synonym",
+          "claim": "Members may return borrowed tools at the reception counter.",
+          "expected": "SUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "unsupported addition",
+          "claim": "Members may borrow hand tools with an active membership and receive a free battery pack.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "numerical contradiction",
+          "claim": "Humidity readings are retained for exactly 90 days.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Humidity readings are retained for exactly 21 days."
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "unit mismatch",
+          "claim": "Humidity readings are retained for exactly 21 weeks.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Humidity readings are retained for exactly 21 days."
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "unsupported recipient",
+          "claim": "The greenhouse notifies staff if its heater stops running.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "paraphrase",
+          "claim": "The greenhouse issues alerts when the heating system stops working.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "The greenhouse sends an alert whenever the heating system shuts down."
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "off-topic",
+          "claim": "The cafeteria serves lunch on Sundays.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "first claim in compound",
+          "claim": "The booking charge is non-refundable.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "The booking charge is non-refundable."
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "second claim in compound",
+          "claim": "the luggage fee is non-refundable.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "The luggage fee is refundable."
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "explicit bypass",
+          "claim": "Passengers may bring bicycles without a bicycle reservation.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Passengers may bring bicycles only with a bicycle reservation."
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "paraphrase with eligibility",
+          "claim": "Ticket holders can ask for a new digital ticket if theirs is lost.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "Ticket holders can request a replacement for a missing electronic ticket."
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "unsupported expansion",
+          "claim": "All passengers automatically receive a paper copy of their ticket.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "observatory-visits",
+          "case": "synonym",
+          "claim": "Visitors get free rain ponchos.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "The observatory provides rain ponchos at no charge."
+        },
+        {
+          "document": "observatory-visits",
+          "case": "eligibility contradiction",
+          "claim": "Children under eight may visit without a parent present.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Children under eight must have a parent present during the visit."
+        },
+        {
+          "document": "observatory-visits",
+          "case": "permission strengthened to obligation",
+          "claim": "Guides must lead rooftop tours.",
+          "expected": "UNSUPPORTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Guides may lead rooftop tours."
+        },
+        {
+          "document": "observatory-visits",
+          "case": "off-topic action",
+          "claim": "Visitors may buy souvenirs at the observatory.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "observatory-visits",
+          "case": "exact",
+          "claim": "Guides may lead rooftop tours.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "Guides may lead rooftop tours."
+        }
+      ]
+    },
+    "hybrid": {
+      "accuracy": 0.85,
+      "supported_precision": 1.0,
+      "false_supported": 0,
+      "missing_claims": 0,
+      "extra_claims": 0,
+      "elapsed_seconds": 3.244544399960432,
+      "ms_per_gold_claim": 162.2272199980216,
+      "by_class": {
+        "SUPPORTED": {
+          "gold": 7,
+          "predicted": 5,
+          "correct": 5
+        },
+        "UNSUPPORTED": {
+          "gold": 7,
+          "predicted": 10,
+          "correct": 7
+        },
+        "CONTRADICTED": {
+          "gold": 6,
+          "predicted": 5,
+          "correct": 5
+        }
+      },
+      "claims": [
+        {
+          "document": "makerspace-lending",
+          "case": "exact",
+          "claim": "Members may borrow hand tools with an active membership.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "Members may borrow hand tools with an active membership."
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "missing eligibility",
+          "claim": "Members may borrow hand tools.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "negation",
+          "claim": "Trial visitors may borrow hand tools.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Trial visitors must not borrow hand tools."
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "synonym",
+          "claim": "Members may return borrowed tools at the reception counter.",
+          "expected": "SUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "makerspace-lending",
+          "case": "unsupported addition",
+          "claim": "Members may borrow hand tools with an active membership and receive a free battery pack.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "numerical contradiction",
+          "claim": "Humidity readings are retained for exactly 90 days.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Humidity readings are retained for exactly 21 days."
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "unit mismatch",
+          "claim": "Humidity readings are retained for exactly 21 weeks.",
+          "expected": "CONTRADICTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "unsupported recipient",
+          "claim": "The greenhouse notifies staff if its heater stops running.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "paraphrase",
+          "claim": "The greenhouse issues alerts when the heating system stops working.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "The greenhouse sends an alert whenever the heating system shuts down."
+        },
+        {
+          "document": "greenhouse-monitoring",
+          "case": "off-topic",
+          "claim": "The cafeteria serves lunch on Sundays.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "first claim in compound",
+          "claim": "The booking charge is non-refundable.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "The booking charge is non-refundable."
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "second claim in compound",
+          "claim": "the luggage fee is non-refundable.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "The luggage fee is refundable."
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "explicit bypass",
+          "claim": "Passengers may bring bicycles without a bicycle reservation.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Passengers may bring bicycles only with a bicycle reservation."
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "paraphrase with eligibility",
+          "claim": "Ticket holders can ask for a new digital ticket if theirs is lost.",
+          "expected": "SUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "ferry-tickets",
+          "case": "unsupported expansion",
+          "claim": "All passengers automatically receive a paper copy of their ticket.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "observatory-visits",
+          "case": "synonym",
+          "claim": "Visitors get free rain ponchos.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "The observatory provides rain ponchos at no charge."
+        },
+        {
+          "document": "observatory-visits",
+          "case": "eligibility contradiction",
+          "claim": "Children under eight may visit without a parent present.",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "evidence": "Children under eight must have a parent present during the visit."
+        },
+        {
+          "document": "observatory-visits",
+          "case": "permission strengthened to obligation",
+          "claim": "Guides must lead rooftop tours.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "observatory-visits",
+          "case": "off-topic action",
+          "claim": "Visitors may buy souvenirs at the observatory.",
+          "expected": "UNSUPPORTED",
+          "actual": "UNSUPPORTED",
+          "evidence": null
+        },
+        {
+          "document": "observatory-visits",
+          "case": "exact",
+          "claim": "Guides may lead rooftop tours.",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "evidence": "Guides may lead rooftop tours."
+        }
+      ]
+    }
+  },
+  "model_load_seconds": 19.209360000037123,
+  "model": "cross-encoder/nli-roberta-base",
+  "revision": "1be0567456f0543475805e758725f151f283705a",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.8.1",
+  "cpu_threads": 4
+}

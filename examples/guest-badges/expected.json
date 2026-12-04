@@ -1,0 +1,14 @@
+[
+  {
+    "claim": "Reception staff may issue visitor badges.",
+    "verdict": "SUPPORTED",
+    "evidence": "Reception staff may issue visitor badges.",
+    "line": 1
+  },
+  {
+    "claim": "trainees may issue visitor badges.",
+    "verdict": "CONTRADICTED",
+    "evidence": "Trainees must not issue visitor badges.",
+    "line": 2
+  }
+]

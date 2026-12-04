@@ -1,0 +1,22 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[server]
+headless = true
+# The demo does not need to scan lazy Transformers modules for source changes.
+fileWatcherType = "none"
+
+[theme]
+base = "light"
+primaryColor = "#263645"
+backgroundColor = "#F8F9FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#182331"
+borderColor = "#DDE3EA"
+baseRadius = "medium"
+showWidgetBorder = true
+font = "sans serif"

@@ -1,0 +1,70 @@
+.stMainBlockContainer {
+    max-width: 1120px;
+    padding-top: 3.2rem;
+    padding-bottom: 3rem;
+}
+
+.app-heading {
+    padding-bottom: 1rem;
+}
+
+.app-heading h1 {
+    color: #182331;
+    font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+    line-height: 1.14;
+    letter-spacing: -.045em;
+    margin: 0 0 .6rem;
+    padding: 0;
+}
+
+.app-heading h1 span { color: #45566b; font-weight: 500; }
+.app-heading p { color: #506074; margin: 0; max-width: 70ch; }
+
+.st-key-editor, .st-key-results, .st-key-benchmark {
+    background: #fff;
+}
+
+.st-key-editor textarea { line-height: 1.52; }
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .65rem;
+    margin: .4rem 0 .8rem;
+}
+
+.summary div {
+    border: 1px solid #dde3ea;
+    border-radius: .6rem;
+    padding: .75rem .85rem;
+    background: #fbfcfd;
+}
+
+.summary dt { color: #506074; font-size: .875rem; }
+.summary dd { margin: .14rem 0 0; font-size: 1.62rem; font-weight: 650; }
+.summary dd, .bench td { font-variant-numeric: tabular-nums; }
+.summary .supported dd { color: #245a40; }
+.summary .unsupported dd { color: #78521a; }
+.summary .contradicted dd { color: #952e2f; }
+
+.claim { padding: .8rem 0; border-top: 1px solid #e8ecf0; }
+.claim h3 { margin: .42rem 0; font-size: 1.08rem; font-weight: 620; overflow-wrap: anywhere; }
+.claim p { margin: .35rem 0; color: #45566b; overflow-wrap: anywhere; }
+.verdict { display: inline-block; border-radius: .35rem; font-size: .8rem; font-weight: 700; padding: .23rem .46rem; }
+.verdict.supported { background: #e8f4ed; color: #245a40; }
+.verdict.unsupported { background: #f9f0dc; color: #78521a; }
+.verdict.contradicted { background: #fae9e9; color: #952e2f; }
+.passage { margin: .45rem 0; padding: .5rem .75rem; border-left: 2px solid #cad4df; background: #f6f8fa; }
+.passage figcaption { font-size: .875rem; color: #506074; font-weight: 600; }
+.passage blockquote { white-space: pre-wrap; overflow-wrap: anywhere; margin: .3rem 0 0; color: #243345; }
+
+.bench-wrap { overflow-x: auto; }
+.bench { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: .9rem; }
+.bench th, .bench td { border-bottom: 1px solid #e8ecf0; text-align: left; padding: .53rem .65rem; }
+.bench thead { background: #f6f8fa; color: #45566b; }
+
+@media (max-width: 720px) {
+    .stMainBlockContainer { padding-top: 2rem; }
+    .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .summary div:last-child { grid-column: span 2; }
+}

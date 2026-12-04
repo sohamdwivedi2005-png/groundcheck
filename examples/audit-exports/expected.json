@@ -1,0 +1,26 @@
+[
+  {
+    "claim": "Analysts may export audit logs with Security approval.",
+    "verdict": "SUPPORTED",
+    "evidence": "Analysts may export audit logs with Security approval.",
+    "line": 1
+  },
+  {
+    "claim": "Analysts may export audit logs without Security approval.",
+    "verdict": "CONTRADICTED",
+    "evidence": "Analysts must not export audit logs without Security approval.",
+    "line": 2
+  },
+  {
+    "claim": "Analysts may export audit logs.",
+    "verdict": "UNSUPPORTED",
+    "evidence": "Analysts may export audit logs with Security approval.",
+    "line": 1
+  },
+  {
+    "claim": "Analysts may export audit logs with manager approval.",
+    "verdict": "UNSUPPORTED",
+    "evidence": "Analysts may export audit logs with Security approval.",
+    "line": 1
+  }
+]
