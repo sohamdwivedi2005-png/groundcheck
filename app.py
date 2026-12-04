@@ -9,6 +9,7 @@ from pathlib import Path
 from time import perf_counter
 
 import streamlit as st
+from starlette.types import ASGIApp
 
 from policy_checker import ClaimResult, Verdict, check
 from policy_checker.nli import BASE_MODEL, DEFAULT_THRESHOLD, MODEL_REVISIONS, NLIError, RobertaNLI
@@ -272,8 +273,40 @@ def main() -> None:
     render_benchmark()
 
 
+def create_asgi_app() -> ASGIApp:
+    streamlit_app = st.App(ROOT / "app.py")
+    frontend = ROOT / "streamlit_frontend"
+    if not (frontend / "index.html").is_file():
+        return streamlit_app
+
+    from starlette.responses import FileResponse
+    from starlette.routing import Mount, Route, Router
+    from starlette.staticfiles import StaticFiles
+
+    async def serve_index(_request):
+        return FileResponse(frontend / "index.html", headers={"Cache-Control": "no-cache"})
+
+    async def serve_favicon(_request):
+        return FileResponse(frontend / "favicon.png")
+
+    frontend_router = Router(
+        routes=[
+            Route("/", serve_index),
+            Route("/favicon.png", serve_favicon),
+            Mount("/static", StaticFiles(directory=frontend / "static")),
+        ],
+        default=streamlit_app,
+    )
+
+    async def serve(scope, receive, send):
+        handler = frontend_router if scope["type"] == "http" else streamlit_app
+        await handler(scope, receive, send)
+
+    return serve
+
+
 # ASGI hosts import this module. Streamlit runs the UI script as __main__.
-app = st.App(ROOT / "app.py") if __name__ != "__main__" else None
+app = create_asgi_app() if __name__ != "__main__" else None
 
 
 if __name__ == "__main__":
