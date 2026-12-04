@@ -272,5 +272,9 @@ def main() -> None:
     render_benchmark()
 
 
+# ASGI hosts import this module. Streamlit runs the UI script as __main__.
+app = st.App(ROOT / "app.py") if __name__ != "__main__" else None
+
+
 if __name__ == "__main__":
     main()
